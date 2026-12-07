@@ -392,7 +392,7 @@ class SwipeDecoderDictionary(val context: Context, val locale: Locale) : Diction
         throw UnsupportedOperationException("Use the non-dictionary method instead")
     }
 
-    val whitespaceRegex = Regex("\\W+")
+    val whitespaceRegex = Regex("[^\\w']+")
     fun getSuggestions(
         composedData: ComposedData,
         ngramContext: NgramContext?,
