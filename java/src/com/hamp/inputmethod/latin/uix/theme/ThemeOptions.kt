@@ -77,11 +77,7 @@ fun defaultThemeOption(context: Context): ThemeOption =
         DevTheme
     } else {
         // Hamp Keyboard default: the Charcoal & Ember dark palette (design-system default).
-        if(DynamicSystemTheme.available(context)) {
-            CharcoalEmberDark
-        } else {
-            CharcoalEmberDark
-        }
+        CharcoalEmberDark
     }
 
 fun getThemeOption(context: Context, key: String): ThemeOption? {
