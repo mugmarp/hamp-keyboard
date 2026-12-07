@@ -6,15 +6,11 @@ After a thorough comparison of the Hamp settings app against upstream FUTO, I've
 
 ---
 
-## Key Finding: Navigation Architecture Is Identical
+## Key Finding: Navigation Architecture & Recent Fix (Commit `4129781bf`)
 
-Both Hamp and upstream FUTO use:
-- `SettingsNavigator.kt` with `EnterTransition.None` / `ExitTransition.None` for all transitions
-- `SettingsActivity.kt` with `enableEdgeToEdge()`, `Surface`, `Box(Modifier.safeDrawingPadding())`
-- `repeatOnLifecycle(Lifecycle.State.STARTED)` for content updates
-- Same `NavHostController` creation and navigation graph structure
-
-**Conclusion:** The transition issues are NOT from navigation animation logic. They're from the visual components Hamp added.
+- Upstream FUTO uses `SettingsNavigator.kt` with `EnterTransition.None` / `ExitTransition.None` for all transitions.
+- Hamp updated `SettingsNavigator.kt` in commit `4129781bf` to use `fadeIn` / `fadeOut` (`tween(220, easing = LinearOutSlowInEasing)`), and replaced `Surface(shadowElevation = 2.dp)` in `HampSection` (`Components.kt`) with `Column` + `Modifier.shadow(elevation = 2.dp, shape = RoundedCornerShape(16.dp), clip = false)`.
+- Both Hamp and upstream FUTO share `SettingsActivity.kt` (`enableEdgeToEdge()`, `Surface`, `Box(Modifier.safeDrawingPadding())`), `repeatOnLifecycle(Lifecycle.State.STARTED)`, and the `NavHostController` graph structure.
 
 ---
 

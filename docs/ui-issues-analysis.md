@@ -6,27 +6,14 @@ After comparing Hamp Keyboard's UI implementation against upstream FUTO, I've id
 
 ---
 
-## Issue 1: ActionBar Refactor (Shared Horizontal Strip)
+## Issue 1: ActionBar & Expandable Candidates State
 
-### What Changed
-Hamp replaced FUTO's expandable pop-above ActionBar with a HeliBoard-style shared horizontal strip. This is the **most significant architectural change** and the most likely source of UI issues.
-
-### Upstream FUTO Behavior
-- `needToUseExpandableSuggestionUi` determines whether to use the expandable UI
-- When `true`: `ActionBarWithExpandableCandidates` pops **above** the keyboard, increasing total height
-- When `false`: Regular `ActionBar` is used, suggestions are shown in the same space
-- The keyboard view is offset by `keyboardViewOffset` to make room for the expandable bar
-
-### Hamp Behavior
-- Single fixed-height strip (40dp) for both suggestions and action keys
-- Toggling tools swaps content inside the same band
-- No height increase when action bar is expanded
+### Current Codebase State
+`ActionBarWithExpandableCandidates` and `needToUseExpandableSuggestionUi` are still active in `ActionBar.kt` and `UixManager.kt`, and `KeyboardSizingCalculator.calculateTotalActionBarHeightPx()` still doubles `ActionBarHeight` (`2 * 40dp`) when `actionsExpanded && currWindowActionWindow == null && !OldStyleActionsBar`.
 
 ### Potential Issues
-1. **Overlap when action bar is expanded**: If the action bar content is taller than 40dp, it could overlap with the keyboard or suggestions
-2. **Height calculation errors**: The `KeyboardSizingCalculator` was modified to return a single strip height. If this calculation is wrong, the keyboard could be too tall or too short
-3. **Suggestion strip visibility**: When the action bar is expanded, suggestions are hidden. If this transition is not smooth, it could cause flickering
-4. **Inline candidates**: These are shown only when the action bar is collapsed. If the state is not properly tracked, they could be hidden when they should be visible
+1. **Expandable suggestion UI layout complexity**: `UixManager.kt` tracks `kbHeight`, `keyboardViewOffset`, and `needToUseExpandableSuggestionUi` across `ActionViewWithHeader` and `MainKeyboardViewWithActionBar`, which can cause frame/height jumps during transitions.
+2. **Suggestion strip visibility**: When the action bar is expanded or toggling, state transitions between `CollapsibleSuggestionsBar` and `ActionBarWithExpandableCandidates` should be verified for flicker.
 
 ### Files to Check
 - `java/src/com/hamp/inputmethod/latin/uix/ActionBar.kt`
@@ -79,15 +66,9 @@ Hamp ported upstream commit `1525717f2` which adds voice input app selection.
 
 ## Issue 4: Settings Navigation Transitions
 
-### What Changed
-Both Hamp and upstream FUTO use `EnterTransition.None` and `ExitTransition.None` for all navigation transitions. This means there are **no animations** when navigating between settings screens.
-
-### Potential Issues
-1. **Abrupt transitions**: Without animations, navigation feels jarring
-2. **State loss**: If the navigation state is not properly preserved, it could cause settings to reset
-
-### Note
-This is **not a regression** — both Hamp and upstream FUTO have the same behavior. However, it's worth noting that the lack of transitions could be perceived as a UI issue.
+### Current Codebase State
+- Upstream FUTO uses `EnterTransition.None` and `ExitTransition.None` in `SettingsNavigator.kt`.
+- Hamp updated `SettingsNavigator.kt` (commit `4129781bf`) to use `fadeIn` / `fadeOut` with `tween(220, easing = LinearOutSlowInEasing)`.
 
 ---
 
