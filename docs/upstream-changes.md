@@ -31,7 +31,16 @@
 ### Status vs Upstream (`upstream/master`)
 - Fork base: `0246cbe2f` (2026-08-04, pre-namespace-migration)
 - Upstream HEAD: `e9f169b2b` (2026-12-02) — **22 commits ahead of fork base**
-- Already cherry-picked into Hamp (commit `61c821225`):
-  - `d9e96a33d` — Fix packageinfo crash
-  - `1525717f2` — Allow setting specific voice input app
-- **20 upstream commits** remain unmerged (including `e9f169b2b` swipe library update, `f2c079155` swipe LM update, `dee1a0c06` fast typing fix, `5a58ba001` swipe context apostrophe fix, `9b84f5811` autocorrecting `"i"`, `68ead9599` fuzzy pinyin fix, `b2397f467` phantom space after colon, `70a5d390c` emoji variation selector, `b345f519e` Russian `ie` long-press, and screenshot fixes `32db80974`/`eaf0389f9`/`afe5e8753`).
+- Cherry-picked / ported into Hamp:
+  - `61c821225`: `d9e96a33d` (packageinfo crash fix), `1525717f2` (voice input app selector)
+  - `a4cb4a028`: `dee1a0c06` (ignore negative `elapsedTimeSinceLastTyping` for fast typing)
+  - `689ece1e6`: `5a58ba001` (preserve apostrophes in swipe context regex)
+  - `21c158518`: `9b84f5811` (allow autocorrecting `"i"` in English locales)
+  - `048a9678f`: `68ead9599` (append fuzzy pinyin rules instead of overwriting `speller/algebra`)
+  - `eb1fc90e9`: `b2397f467` (avoid phantom space after colon/semicolon when starting swipe)
+  - `1b58e3748`: `70a5d390c` (strip variation selector-16 for emoji skin tones)
+  - `b345f519e`: treat Russian `ie` as a language long-press key
+- **Remaining unmerged upstream commits (13):**
+  - `e9f169b2b` / `f2c079155` (submodule updates for `libs` and `java/assets/futo-swipe` — require syncing vendored binaries)
+  - `32db80974` / `eaf0389f9` / `afe5e8753` (screenshot helper / trash / unsupported check)
+  - `939857ff0` (DevSettings dumping options), `225c93a18` / `2a65bc871` / `31e720ddc` / `4f283c028` (ATLCompat / test harness), `a0b84ef9a` (braces), `7ebbf5c8b` / `7d61ab413` (upstream README)
