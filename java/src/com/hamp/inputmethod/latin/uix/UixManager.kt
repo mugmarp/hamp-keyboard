@@ -1396,24 +1396,18 @@ class UixManager(private val latinIME: LatinIME) {
 
 
     fun updateVisibility(shouldShowSuggestionsStrip: Boolean, fullscreenMode: Boolean) {
-        // If user has enabled "Always show suggestions", override the system's request
-        // but still respect critical suppressions (password fields, etc.)
-        val ignoreAppSuggestionHiding = try {
-            Settings.getInstance().current?.shouldIgnoreAppSuggestionHiding() ?: false
+        val settingsValues = try {
+            Settings.getInstance().current
         } catch (e: Exception) {
-            false
+            null
         }
+        val ignoreAppSuggestionHiding = settingsValues?.shouldIgnoreAppSuggestionHiding() == true
 
         if (ignoreAppSuggestionHiding) {
-            // User override: show suggestions unless critically suppressed
-            val settingsValues = Settings.getInstance().current
-            val criticallySuppressed = settingsValues?.let {
-                !it.mInputAttributes.mShouldShowSuggestions &&
-                (it.mInputAttributes.mIsPasswordField ||
-                 it.mInputAttributes.mInputTypeNoAutoCorrect)
-            } ?: false
-
-            this.shouldShowSuggestionStrip.value = !criticallySuppressed
+            // Respect InputAttributes' text-class and critical suppressions (passwords,
+            // private NoSuggestions flag, CODE_FIELD_NO_COMPOSITION, and non-text fields).
+            this.shouldShowSuggestionStrip.value =
+                shouldShowSuggestionsStrip || settingsValues.mInputAttributes.mShouldShowSuggestions
         } else {
             this.shouldShowSuggestionStrip.value = shouldShowSuggestionsStrip
         }
