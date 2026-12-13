@@ -42,7 +42,8 @@
   - `ceb2efd48`: `b345f519e` (treat Russian `ie` as a language long-press key)
   - `3a6302621`: `afe5e8753` (hide screenshot option if unsupported on device)
   - `038a6e3a6`: `eaf0389f9` (gate `IS_TRASHED` and `RELATIVE_PATH` queries by API level)
-  - `32db80974` (ignore "volume not found" exception in `handleNewScreenshot`)
-- **Remaining unmerged upstream commits (10):**
+  - `b7fbfd299`: `32db80974` (ignore "volume not found" exception in `handleNewScreenshot`)
+  - `939857ff0` (add palette JSON and settings layout dumping options in `DevSettings.kt`)
+- **Remaining unmerged upstream commits (9):**
   - `e9f169b2b` / `f2c079155` (submodule updates for `libs` and `java/assets/futo-swipe` — require syncing vendored binaries)
-  - `939857ff0` (DevSettings dumping options), `225c93a18` / `2a65bc871` / `31e720ddc` / `4f283c028` (ATLCompat / test harness), `a0b84ef9a` (braces), `7ebbf5c8b` / `7d61ab413` (upstream README)
+  - `225c93a18` / `2a65bc871` / `31e720ddc` / `4f283c028` (ATLCompat / test harness), `a0b84ef9a` (braces), `7ebbf5c8b` / `7d61ab413` (upstream README)
