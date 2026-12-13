@@ -67,6 +67,7 @@ import com.hamp.inputmethod.latin.uix.settings.SettingToggleDataStore
 import com.hamp.inputmethod.latin.uix.settings.SettingToggleRaw
 import com.hamp.inputmethod.latin.uix.settings.NavigationItem
 import com.hamp.inputmethod.latin.uix.settings.NavigationItemStyle
+import com.hamp.inputmethod.latin.uix.settings.SettingsMenus
 import com.hamp.inputmethod.latin.uix.settings.useDataStore
 import com.hamp.inputmethod.latin.uix.settings.useDataStoreValue
 import com.hamp.inputmethod.latin.uix.theme.TonalPalette
@@ -146,6 +147,28 @@ fun DevPaletteScreen(navController: NavHostController = rememberNavController())
         }
         VerticalGrid(items=palette.otherDynamicColors.keys.toList(), columns=4) {
             ShowColor(palette.otherDynamicColors[it], it)
+        }
+        Button(onClick = {
+            val json = buildString {
+                append("{")
+                listOf("primary", "secondary", "tertiary", "neutral", "neutralVariant", "error").forEach { name ->
+                    listOf(100, 99, 98, 96, 95, 94, 92, 90, 87, 80, 70, 60, 50, 40, 30, 20, 10, 0).forEach { tone ->
+                        val col = palette.resolve("$name$tone")
+                        append("\n    \"system_$name$tone\": \"${argbLongToHexColorString(col!!.toArgb().toLong(), AlphaOrder.RGBA)}\",")
+                    }
+                }
+
+                palette.otherDynamicColors.forEach { (name, col) ->
+                    append("\n    \"system_$name\": \"${argbLongToHexColorString(col.toArgb().toLong(), AlphaOrder.RGBA)}\",")
+                }
+
+                deleteCharAt(length - 1) // trailing comma
+                append("\n}")
+            }
+
+            context.copyToClipboard(json)
+        }) {
+            Text("Copy all to clipboard")
         }
     }
 }
@@ -346,6 +369,19 @@ fun DeveloperScreen(navController: NavHostController = rememberNavController()) 
                 subtitle = "This can break everything, force stop or crash the app to fix",
                 style = NavigationItemStyle.Misc,
                 navigate = { navController.navigate("devkeyboard") }
+            )
+
+            NavigationItem(
+                title = "Copy settings menu layout to clipboard",
+                style = NavigationItemStyle.Misc,
+                navigate = {
+                    val s = SettingsMenus.flatMap { it.settings }.filter { it.name != 0 }.map {
+                        context.resources.getString(it.name) + (it.subtitle?.let {
+                            ": " + context.resources.getString(it)
+                        } ?: "") + if(!it.appearsInSearch) { " (hidden)" } else ""
+                    }.joinToString("\n")
+                    context.copyToClipboard(s)
+                }
             )
 
         }
