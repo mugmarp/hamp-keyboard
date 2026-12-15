@@ -28,10 +28,6 @@ Additional differences from upstream:
 - **Charcoal & Ember design system**: dark-first "Charcoal & Ember" theme as the default, with grouped/rounded settings cards, bundled Space Grotesk + DM Sans typography, circular icon tiles, and a matching light variant.
 - **Independent project hygiene**: no FUTO payment, update-checking, crash reporting, or chat links; help & feedback points to this repository and its maintainer.
 
-## Known issues
-
-- **UI glitch during frame transitions**: there is a known rendering issue where frames transition incorrectly (visual flicker/artifacts when switching between keyboard views/screens). The app is otherwise stable and functional. This is tracked as a known cosmetic issue pending investigation.
-
 ## Install
 
 Download the APK from the [latest release](https://github.com/mugmarp/hamp-keyboard/releases/latest), install it, then enable **Hamp Keyboard** in Android's *Settings → System → Languages & input → On-screen keyboard*.
