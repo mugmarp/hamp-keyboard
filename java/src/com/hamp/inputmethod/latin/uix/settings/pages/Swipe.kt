@@ -232,6 +232,27 @@ val SwipeMenu = UserSettingsMenu(
             default = {false},
         ),
 
+        userSettingDecorationOnly {
+            val useLegacy = useDataStoreValue(LegacySwipeSetting)
+            val showUseLegacy = remember { mutableStateOf(useLegacy) }
+
+            Spacer(Modifier.height(8.dp))
+            if(!showUseLegacy.value) {
+                TextButton(onClick = {
+                    showUseLegacy.value = true
+                }) {
+                    Text(stringResource(R.string.swipe_settings_show_unsupported))
+                }
+            } else {
+                SettingToggleDataStore(
+                    title = stringResource(R.string.swipe_settings_use_old_swipe),
+                    subtitle = stringResource(
+                        if(useLegacy) R.string.swipe_settings_use_old_swipe_subtitle else R.string.swipe_settings_use_old_swipe_subtitle_short),
+                    setting = LegacySwipeSetting
+                )
+            }
+        },
+
         // KASROZ is primarily for English and the menu isn't translated, so it's hidden if user
         // doesn't have English layout
         UserSetting(R.string.swipe_settings_kasroz, subtitle = R.string.swipe_settings_kasroz_subtitle, visibilityCheck = {
@@ -284,26 +305,5 @@ val SwipeMenu = UserSettingsMenu(
             navigateTo = LongPressMenu.navPath,
             style = NavigationItemStyle.Misc
         ).copy(appearsInSearch=false),
-
-        userSettingDecorationOnly {
-            val useLegacy = useDataStoreValue(LegacySwipeSetting)
-            val showUseLegacy = remember { mutableStateOf(useLegacy) }
-
-            Spacer(Modifier.height(8.dp))
-            if(!showUseLegacy.value) {
-                TextButton(onClick = {
-                    showUseLegacy.value = true
-                }) {
-                    Text(stringResource(R.string.swipe_settings_show_unsupported))
-                }
-            } else {
-                SettingToggleDataStore(
-                    title = stringResource(R.string.swipe_settings_use_old_swipe),
-                    subtitle = stringResource(
-                        if(useLegacy) R.string.swipe_settings_use_old_swipe_subtitle else R.string.swipe_settings_use_old_swipe_subtitle_short),
-                    setting = LegacySwipeSetting
-                )
-            }
-        },
     )
 )
