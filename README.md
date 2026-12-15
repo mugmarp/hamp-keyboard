@@ -36,6 +36,12 @@ Release builds are currently signed with a debug key, so Android will warn about
 
 ## Changelog
 
+### 1.1.2
+- **"Always show suggestions" toggle** — keeps suggestions visible when apps request hiding them, while still respecting password, Termius/code, and non-text fields.
+- **Settings UI & transition polish** — fixed `HampSection` shadow-layer flicker and added fade transitions in settings; added Build info, licenses, repo link, and `HampInfoBanner` footer in Miscellaneous settings; moved Swipe "Show unsupported" into the initial viewport.
+- **Spacebar vertical swipe refinement** — gated vertical cursor movement on cursor mode + debounce and scaled the threshold to `8dp`.
+- **Upstream ports** — selectable voice input app (`1525717f2`), `getPackageInfo` crash fix (`d9e96a33d`), gesture/swipe/autocorrect/pinyin/emoji/Russian `ё` fixes, MediaStore screenshot compatibility fixes, and DevSettings clipboard dumps. See [docs/release-v1.1.2.md](docs/release-v1.1.2.md).
+
 ### 1.1.0
 - **Independent package namespace** migrated from `org.futo.inputmethod.latin` to `com.hamp.inputmethod.latin` — Hamp no longer shares any package identity with upstream FUTO Keyboard.
 - **Spacebar swipe indicators** — faint chevrons on the spacebar advertise available swipe gestures (◄ ► for character-wise cursor movement, ▲ ▼ for line-wise movement).
