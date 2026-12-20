@@ -1,6 +1,6 @@
 # v1.1.2 Release Notes
 
-**Published:** 2026-12-15  
+**Published:** 2026-12-20  
 **APK:** `hamp-keyboard-v1.1.2.apk` (debug-signed)
 
 ## New Features
@@ -13,7 +13,8 @@
 - **Resolved Settings UI frame-transition flicker** — replaced `Surface(shadowElevation)` with `Column + Modifier.shadow()` in `HampSection` and added 220ms fade transitions in `SettingsNavigator` (`4129781bf`).
 - **Spacebar vertical cursor swipe refinement** — gated vertical cursor movement on cursor mode and `swipeIgnoreTime` debounce, and scaled `VERTICAL_SWIPE_THRESHOLD` by display density (`8dp`) to match `sPointerStep` (`PointerTracker.java`).
 - **Build fallback fix** — updated `getVersionCode()` / `getBranch()` in `build.gradle` to use `HEAD` / `main` instead of `master`.
-- **Spacebar chevron alignment** — centered vertical chevrons on the spacebar and increased spacing from language text.
+- **Spacebar chevron alignment & gating** — centered vertical chevrons on the spacebar, increased spacing from language text, and gated ▲ ▼ vertical chevron drawing on cursor mode (`MainKeyboardView.java`) so indicators are not shown in `OFF` or `LANGUAGE` mode.
+- **Settings UI alignment, icons & links** — fixed `NavigationItem` passing a non-null icon lambda when `icon == null` (aligning iconless rows flush-left with toggles), aligned `HampInfoBanner`/`Tip`/`WarningTip` horizontal padding (`12.dp`) with `HampSection`, added missing `OTHER` section icons (`Miscellaneous`, `Credits`) and wired the `Developer Settings` row in `Home.kt`, centered `"Try typing here"`, tinted `NavigationItem` trailing icons (`onSurfaceVariant`), updated stale `HAMP_KEYBOARD` URLs in `Help.kt`, and used `ExternalLink` style for external web links in `Help.kt`, `Credits.kt`, and `ModelManage.kt`.
 
 ## Upstream Fixes Ported (`futo-org/android-keyboard`)
 - `d9e96a33d`: Fix `getPackageInfo` crash in `VoiceInput.kt`
