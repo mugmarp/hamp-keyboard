@@ -38,8 +38,8 @@ Release builds are currently signed with a debug key, so Android will warn about
 
 ### 1.1.2
 - **"Always show suggestions" toggle** — keeps suggestions visible when apps request hiding them, while still respecting password, Termius/code, and non-text fields.
-- **Settings UI & transition polish** — fixed `HampSection` shadow-layer flicker and added fade transitions in settings; added Build info, licenses, repo link, and `HampInfoBanner` footer in Miscellaneous settings; moved Swipe "Show unsupported" into the initial viewport.
-- **Spacebar vertical swipe refinement** — gated vertical cursor movement on cursor mode + debounce and scaled the threshold to `8dp`.
+- **Settings UI, icon & alignment fixes** — fixed `HampSection` shadow-layer flicker and added fade transitions; fixed `NavigationItem` iconless row alignment and card horizontal padding (`12.dp`); added missing `OTHER` icons (`Miscellaneous`, `Credits`) and wired `Developer Settings` on Home; added Build info, licenses, repo link, and `HampInfoBanner` in Miscellaneous; moved Swipe "Show unsupported" into the initial viewport; fixed `Help.kt` repo URLs and `ExternalLink` trailing icons.
+- **Spacebar vertical swipe & chevron refinement** — gated vertical cursor movement on cursor mode + debounce, scaled the threshold to `8dp`, and gated ▲ ▼ vertical chevron indicators on cursor mode.
 - **Upstream ports** — selectable voice input app (`1525717f2`), `getPackageInfo` crash fix (`d9e96a33d`), gesture/swipe/autocorrect/pinyin/emoji/Russian `ё` fixes, MediaStore screenshot compatibility fixes, and DevSettings clipboard dumps. See [docs/release-v1.1.2.md](docs/release-v1.1.2.md).
 
 ### 1.1.0
