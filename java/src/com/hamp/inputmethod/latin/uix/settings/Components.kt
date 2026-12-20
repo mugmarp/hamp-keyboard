@@ -811,8 +811,8 @@ fun NavigationItem(title: String, style: NavigationItemStyle, navigate: () -> Un
         subtitle = subtitle,
         onClick = navigate,
         compact = compact,
-        icon = {
-            icon?.let {
+        icon = icon?.let {
+            {
                 // Charcoal & Ember icon tile: 40dp circle.
                 //  - Accent styles (Home*): primary-soft background + primary icon
                 //  - Neutral styles: surface-raised circle + muted icon
@@ -841,21 +841,22 @@ fun NavigationItem(title: String, style: NavigationItemStyle, navigate: () -> Un
                 Canvas(modifier = Modifier.size(40.dp)) {
                     drawCircle(circleColor, this.size.maxDimension / 2.4f)
                     translate(
-                        left = this.size.width / 2.0f - icon.intrinsicSize.width / 2.0f,
-                        top = this.size.height / 2.0f - icon.intrinsicSize.height / 2.0f
+                        left = this.size.width / 2.0f - it.intrinsicSize.width / 2.0f,
+                        top = this.size.height / 2.0f - it.intrinsicSize.height / 2.0f
                     ) {
-                        with(icon) {
-                            draw(icon.intrinsicSize, colorFilter = ColorFilter.tint(iconColor))
+                        with(it) {
+                            draw(it.intrinsicSize, colorFilter = ColorFilter.tint(iconColor))
                         }
                     }
                 }
             }
         }
     ) {
+        val trailingTint = MaterialTheme.colorScheme.onSurfaceVariant
         when(style) {
-            NavigationItemStyle.Misc -> Icon(Icons.Default.ArrowForward, contentDescription = null)
-            NavigationItemStyle.Mail -> Icon(Icons.Default.Send, contentDescription = null)
-            NavigationItemStyle.ExternalLink -> Icon(painterResource(R.drawable.external_link), contentDescription = null)
+            NavigationItemStyle.Misc -> Icon(Icons.Default.ArrowForward, contentDescription = null, tint = trailingTint)
+            NavigationItemStyle.Mail -> Icon(Icons.Default.Send, contentDescription = null, tint = trailingTint)
+            NavigationItemStyle.ExternalLink -> Icon(painterResource(R.drawable.external_link), contentDescription = null, tint = trailingTint)
             else -> {}
         }
     }
