@@ -93,6 +93,7 @@ val HomeScreenLite = UserSettingsMenu(
             )
         },
 
+        // ---- PERSONALIZE group ----
         userSettingNavigationItem(
             title = R.string.action_settings_title,
             style = NavigationItemStyle.HomeSecondary,
@@ -100,7 +101,6 @@ val HomeScreenLite = UserSettingsMenu(
             icon = R.drawable.smile
         ),
 
-        // ---- PERSONALIZE group ----
         userSettingNavigationItem(
             title = R.string.theme_settings_title,
             style = NavigationItemStyle.HomeTertiary,
@@ -118,14 +118,16 @@ val HomeScreenLite = UserSettingsMenu(
 
         userSettingNavigationItem(
             title = R.string.misc_settings_title,
-            style = NavigationItemStyle.MiscNoArrow,
+            style = NavigationItemStyle.HomeSecondary,
             navigateTo = "misc",
+            icon = R.drawable.settings
         ),
 
         userSettingNavigationItem(
             title = R.string.credits_menu_title,
-            style = NavigationItemStyle.MiscNoArrow,
+            style = NavigationItemStyle.HomeSecondary,
             navigateTo = "credits",
+            icon = R.drawable.file_text
         ),
     )
 )
@@ -181,6 +183,15 @@ fun HomeScreen(navController: NavHostController = rememberNavController()) {
             }
             HampSection(label = stringResource(R.string.hamp_section_other)) {
                 renderRows(7, 10)
+                if(isDeveloper) {
+                    HampSectionDivider()
+                    NavigationItem(
+                        title = stringResource(R.string.dev_settings_title),
+                        style = NavigationItemStyle.HomeTertiary,
+                        navigate = { navController.navigate("developer") },
+                        icon = painterResource(R.drawable.code)
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -201,7 +212,12 @@ fun HomeScreen(navController: NavHostController = rememberNavController()) {
             )
             context.startActivity(intent)
         }, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.settings_try_typing_here), color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
+            Text(
+                stringResource(R.string.settings_try_typing_here),
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
