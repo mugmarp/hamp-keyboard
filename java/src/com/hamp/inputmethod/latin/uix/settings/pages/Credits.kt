@@ -208,19 +208,19 @@ val CreditsScreenLite = UserSettingsMenu(
     settings = listOf(
         userSettingNavigationItem(
             title = (R.string.credits_menu_contribute_translations_button),
-            style = NavigationItemStyle.Misc,
+            style = NavigationItemStyle.ExternalLink,
             navigate = {
                 it.context.openURI("https://i18n-keyboard.futo.org/")
             }),
         userSettingNavigationItem(
             title = (R.string.credits_menu_contribute_keyboard_layouts_button),
-            style = NavigationItemStyle.Misc,
+            style = NavigationItemStyle.ExternalLink,
             navigate = {
                 it.context.openURI("https://github.com/futo-org/futo-keyboard-layouts")
             }),
         userSettingNavigationItem(
             title = (R.string.credits_menu_contribute_code_button),
-            style = NavigationItemStyle.Misc,
+            style = NavigationItemStyle.ExternalLink,
             navigate = {
                 it.context.openURI("https://github.com/futo-org/android-keyboard/")
             })

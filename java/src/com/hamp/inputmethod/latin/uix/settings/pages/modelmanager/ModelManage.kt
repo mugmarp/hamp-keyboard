@@ -52,7 +52,7 @@ fun DamagedModelScreen(model: ModelInfoLoader, navController: NavHostController 
 
         NavigationItem(
             title = "Visit FAQ",
-            style = NavigationItemStyle.Misc,
+            style = NavigationItemStyle.ExternalLink,
             navigate = {
                 context.openURI("https://gitlab.futo.org/alex/futo-keyboard-lm-docs/-/blob/main/README.md")
             }
