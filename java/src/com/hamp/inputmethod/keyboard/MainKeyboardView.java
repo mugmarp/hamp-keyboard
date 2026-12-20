@@ -949,9 +949,9 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
      *     cursor by a character. Drawn ONLY when the spacebar swipe mode is actually set
      *     to cursor movement - in LANGUAGE mode a sideways swipe switches subtype, and in
      *     OFF mode it does nothing, so drawing arrows in either case would be a lie.
-     *   - A small stacked chevron pair at one edge: swiping up/down moves the cursor by a
-     *     line. This gesture is unconditional in Hamp (see PointerTracker#onMovePointer-
-     *     Vertical), so the hint is likewise unconditional.
+     *   - A small stacked chevron pair at the centre: swiping up/down moves the cursor by
+     *     a line. Drawn only when vertical cursor movement is active (spacebar swipe mode
+     *     is cursor, or spacebar hold mode is cursor — see PointerTracker#onMoveEventInternal).
      *
      * Everything is drawn at reduced alpha and inset at the edges: the language name owns
      * the centre of the key, and during a language swipe it animates across the full
@@ -977,6 +977,11 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
 
         final boolean horizontalMovesCursor =
                 settingsValues.mSpacebarSwipeMode == Settings.SPACEBAR_MODE_CURSOR;
+        final boolean verticalMovesCursor = horizontalMovesCursor
+                || settingsValues.mSpacebarHoldMode == Settings.SPACEBAR_MODE_CURSOR;
+        if (!horizontalMovesCursor && !verticalMovesCursor) {
+            return;
+        }
 
         int width = key.getWidth();
         int height = key.getHeight();
@@ -1055,22 +1060,24 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
                     alongEndB - armLength, crossCentre + armLength);
         }
 
-        // Cross-axis pair (line-wise cursor movement). Centered on the bar so it sits
-        // directly above/below the language name, not off to one side.
-        // The gap is based on the actual text height so the chevrons clear the label
-        // instead of overlapping it.
-        final float crossPairAlong = longAxis / 2.0f;
-        final float textHeight = -paint.ascent() + paint.descent();
-        final float gap = Math.max(textHeight / 2.0f + armLength * 0.5f, armLength * 2.0f);
+        if (verticalMovesCursor) {
+            // Cross-axis pair (line-wise cursor movement). Centered on the bar so it sits
+            // directly above/below the language name, not off to one side.
+            // The gap is based on the actual text height so the chevrons clear the label
+            // instead of overlapping it.
+            final float crossPairAlong = longAxis / 2.0f;
+            final float textHeight = -paint.ascent() + paint.descent();
+            final float gap = Math.max(textHeight / 2.0f + armLength * 0.5f, armLength * 2.0f);
 
-        drawChevron(canvas, paint, path, rotated,
-                crossPairAlong - armLength, crossCentre - gap,
-                crossPairAlong, crossCentre - gap - armLength,
-                crossPairAlong + armLength, crossCentre - gap);
-        drawChevron(canvas, paint, path, rotated,
-                crossPairAlong - armLength, crossCentre + gap,
-                crossPairAlong, crossCentre + gap + armLength,
-                crossPairAlong + armLength, crossCentre + gap);
+            drawChevron(canvas, paint, path, rotated,
+                    crossPairAlong - armLength, crossCentre - gap,
+                    crossPairAlong, crossCentre - gap - armLength,
+                    crossPairAlong + armLength, crossCentre - gap);
+            drawChevron(canvas, paint, path, rotated,
+                    crossPairAlong - armLength, crossCentre + gap,
+                    crossPairAlong, crossCentre + gap + armLength,
+                    crossPairAlong + armLength, crossCentre + gap);
+        }
 
         canvas.restore();
 
