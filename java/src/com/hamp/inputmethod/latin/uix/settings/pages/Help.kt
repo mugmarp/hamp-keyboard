@@ -91,26 +91,26 @@ val HelpMenu = UserSettingsMenu(
         userSettingNavigationItem(
             title = R.string.help_menu_website,
             subtitle = R.string.help_menu_website_subtitle,
-            style = NavigationItemStyle.Misc,
+            style = NavigationItemStyle.ExternalLink,
             navigate = { nav ->
-                nav.context.openURI("https://github.com/mugmarp/HAMP_KEYBOARD")
+                nav.context.openURI("https://github.com/mugmarp/hamp-keyboard")
             }
         ).copy(searchTags = R.string.help_menu_website_tags),
 
         userSettingNavigationItem(
             title = R.string.help_menu_documentation,
             subtitle = R.string.help_menu_documentation_subtitle,
-            style = NavigationItemStyle.Misc,
+            style = NavigationItemStyle.ExternalLink,
             navigate = { nav ->
-                nav.context.openURI("https://github.com/mugmarp/HAMP_KEYBOARD#readme")
+                nav.context.openURI("https://github.com/mugmarp/hamp-keyboard#readme")
             }
         ),
         userSettingNavigationItem(
             title = R.string.help_menu_github,
             subtitle = R.string.help_menu_github_subtitle,
-            style = NavigationItemStyle.Misc,
+            style = NavigationItemStyle.ExternalLink,
             navigate = { nav ->
-                nav.context.openURI("https://github.com/mugmarp/HAMP_KEYBOARD/issues")
+                nav.context.openURI("https://github.com/mugmarp/hamp-keyboard/issues")
             }
         ),
         userSettingNavigationItem(
