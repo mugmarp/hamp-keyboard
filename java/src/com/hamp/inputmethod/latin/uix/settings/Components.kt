@@ -168,7 +168,7 @@ fun Tip(text: String = "This is an example tip") {
     Surface(
         color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp, 8.dp), shape = RoundedCornerShape(16.dp)
+            .padding(12.dp, 8.dp), shape = RoundedCornerShape(16.dp)
     ) {
         Text(
             text,
@@ -249,7 +249,7 @@ fun WarningTip(text: String = "This is an example tip") {
     Surface(
         color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp, 8.dp), shape = RoundedCornerShape(16.dp)
+            .padding(12.dp, 8.dp), shape = RoundedCornerShape(16.dp)
     ) {
 
         Text(
