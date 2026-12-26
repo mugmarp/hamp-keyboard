@@ -1,6 +1,6 @@
 # v1.1.2 Release Notes
 
-**Published:** 2026-12-20  
+**Published:** 2026-12-26  
 **APK:** `hamp-keyboard-v1.1.2.apk` (debug-signed)
 
 ## New Features
@@ -10,7 +10,7 @@
 - **Developer tools** (ported from upstream `939857ff0`) — added palette JSON and settings menu layout clipboard dump actions in Developer Settings.
 
 ## Bug Fixes
-- **Resolved Settings UI frame-transition flicker** — replaced `Surface(shadowElevation)` with `Column + Modifier.shadow()` in `HampSection` and added 220ms fade transitions in `SettingsNavigator` (`4129781bf`).
+- **Resolved Settings UI frame-transition & back-navigation flicker** — replaced `Surface(shadowElevation)` with `Column + Modifier.shadow()` in `HampSection` (`4129781bf`) and switched `SettingsNavigator` `exitTransition`/`popExitTransition` to `ExitTransition.None` with `180ms` `fadeIn` (`e067cc640`) so the current screen never pops/overlaps on top of the previous screen during predictive phone Back.
 - **Spacebar vertical cursor swipe refinement** — gated vertical cursor movement on cursor mode and `swipeIgnoreTime` debounce, and scaled `VERTICAL_SWIPE_THRESHOLD` by display density (`8dp`) to match `sPointerStep` (`PointerTracker.java`).
 - **Build fallback fix** — updated `getVersionCode()` / `getBranch()` in `build.gradle` to use `HEAD` / `main` instead of `master`.
 - **Spacebar chevron alignment & gating** — centered vertical chevrons on the spacebar, increased spacing from language text, and gated ▲ ▼ vertical chevron drawing on cursor mode (`MainKeyboardView.java`) so indicators are not shown in `OFF` or `LANGUAGE` mode.
